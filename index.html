@@ -10,15 +10,83 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
-<body class="booting">
+<body class="booting gate-locked">
   <!-- Ambient Neural Canvas & Cyber Grid Layers -->
   <canvas id="neural-canvas" aria-hidden="true"></canvas>
   <div class="cyber-grid-overlay" aria-hidden="true"></div>
   <div class="scanline-overlay" aria-hidden="true"></div>
   <div class="vignette-overlay" aria-hidden="true"></div>
 
+  <!-- INTERACTIVE 3D LAUNCH PORTAL -->
+  <section id="launch-gate" class="launch-gate" aria-label="Interactive Portfolio Launch Portal">
+    <div id="portal-shockwave" class="portal-shockwave" aria-hidden="true"></div>
+    <div id="gate-stage" class="gate-stage">
+      <div class="gate-top-bar font-mono">
+        <span class="gate-pill"><span class="status-led"></span> BEPIN.OS // GATEWAY_v2.7</span>
+        <span id="gate-lock-badge" class="gate-lock-badge">LOCKED // SYNC_REQUIRED</span>
+      </div>
+
+      <div class="gate-header">
+        <div class="gate-kicker font-mono" data-scramble>[NEURAL_ACCESS_PROTOCOL]</div>
+        <h1 class="gate-title font-display" data-scramble data-scramble-speed="26">INITIALIZE BEPIN.OS</h1>
+        <p class="gate-subtitle font-mono">
+          HOLD THE NEURAL CORE OR SYNC ALL 3 ORBITAL NODES TO ENTER
+        </p>
+      </div>
+
+      <!-- 3D Gyroscope Reactor Core -->
+      <div class="reactor-wrap">
+        <button
+          type="button"
+          id="reactor-core"
+          class="reactor-core"
+          aria-label="Hold or tap to synchronize neural core and launch portfolio"
+        >
+          <span class="gyro-ring gyro-ring-1" aria-hidden="true"></span>
+          <span class="gyro-ring gyro-ring-2" aria-hidden="true"></span>
+          <span class="gyro-ring gyro-ring-3" aria-hidden="true"></span>
+
+          <svg class="charge-svg" viewBox="0 0 180 180" aria-hidden="true">
+            <circle class="charge-track" cx="90" cy="90" r="78"></circle>
+            <circle id="charge-arc" class="charge-arc" cx="90" cy="90" r="78"></circle>
+          </svg>
+
+          <span class="reactor-center">
+            <span id="gate-pct" class="gate-pct font-display">0%</span>
+            <span id="gate-cta" class="gate-cta font-mono">HOLD / TAP CORE</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- 3 Interactive Orbital Sync Nodes -->
+      <div id="gate-nodes" class="gate-nodes" role="group" aria-label="Orbital verification nodes">
+        <button type="button" class="gate-node-btn font-mono" data-node="0" aria-pressed="false">
+          <span class="node-idx">01</span>
+          <span class="node-name">IDENTITY_CORE</span>
+          <span class="node-state">SYNC</span>
+        </button>
+        <button type="button" class="gate-node-btn font-mono" data-node="1" aria-pressed="false">
+          <span class="node-idx">02</span>
+          <span class="node-name">SYSTEM_MATRIX</span>
+          <span class="node-state">SYNC</span>
+        </button>
+        <button type="button" class="gate-node-btn font-mono" data-node="2" aria-pressed="false">
+          <span class="node-idx">03</span>
+          <span class="node-name">LIVE_TELEMETRY</span>
+          <span class="node-state">SYNC</span>
+        </button>
+      </div>
+
+      <div id="gate-trace" class="gate-trace font-mono">
+        &gt; STATUS: AWAITING_USER_CALIBRATION // KERALA_IN_NODE
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D TRANSITION WRAPPER FOR MAIN PORTFOLIO -->
+  <div id="portfolio-shell" class="portfolio-shell portal-standby" aria-hidden="true">
   <!-- Top Scroll Telemetry Progress Bar -->
   <div class="scroll-telemetry" aria-hidden="true">
     <div id="scroll-progress-bar" class="scroll-telemetry-fill"></div>
@@ -131,7 +199,7 @@
 
           <p class="hero-summary">
             Based in <strong>Kerala, India</strong>. By day, I execute high-precision U.S. corporate immigration filings
-            (<span class="mono-inline">H-1B</span>, <span class="mono-inline">O-1</span>, <span class="mono-inline">L-1</span>, <span class="mono-inline">L-Blanket</span>, <span class="mono-inline">TN</span>, <span class="mono-inline">I-140</span>)
+            (<span class="mono-inline">IV</span> and <span class="mono-inline">NIV</span> cases)
             for enterprise clients at <strong>Fragomen (Team Cococcia-Fallon)</strong> — earning the <strong>highest annual performance rating in 2026</strong>.
             Outside work, and often to automate it, I engineer <strong>mobile apps</strong>, <strong>indie 2D/3D games</strong>,
             <strong>zero-dependency offline web tools</strong>, and <strong>esports ecosystems</strong>.
@@ -251,12 +319,11 @@
               As a <strong>Business Immigration Analyst</strong> at Fragomen, I manage complex enterprise U.S. corporate immigration filings with extreme accuracy and turnaround velocity—achieving the <strong>highest annual performance rating in 2026</strong>.
             </p>
             <div class="visa-matrix">
-              <span class="visa-chip font-mono">H-1B</span>
-              <span class="visa-chip font-mono">O-1</span>
-              <span class="visa-chip font-mono">L-1</span>
-              <span class="visa-chip font-mono">L-BLANKET</span>
-              <span class="visa-chip font-mono">TN</span>
-              <span class="visa-chip font-mono">I-140</span>
+              <span class="visa-chip font-mono">IV CASES</span>
+              <span class="visa-chip font-mono">NIV CASES</span>
+              <span class="visa-chip font-mono">CORPORATE FILINGS</span>
+              <span class="visa-chip font-mono">ENTERPRISE OPS</span>
+              <span class="visa-chip font-mono">WORKFLOW AUTOMATION</span>
             </div>
             <div class="core-divider"></div>
             <div class="core-subblock">
@@ -406,7 +473,7 @@
             </div>
             <h3 class="cluster-title font-display" data-scramble>Operational &amp; UX Domains</h3>
             <ul class="skill-list font-mono">
-              <li><span>U.S. Corporate Immigration Ops</span><span class="lvl">FRAGOMEN 2026 #1</span></li>
+              <li><span>U.S. Corporate Immigration Ops</span><span class="lvl">IV &amp; NIV CASES</span></li>
               <li><span>Workflow Automation</span><span class="lvl">DRAFTING_HUB</span></li>
               <li><span>Minimalist UI &amp; Esports UX</span><span class="lvl">HIGH_SIGNAL</span></li>
             </ul>
@@ -436,7 +503,7 @@
             <div class="time-tag font-mono">2026 MILESTONE // FRAGOMEN EXCELLENCE</div>
             <h3 class="time-title font-display" data-scramble>Highest Annual Performance Rating &amp; Offline Suite</h3>
             <p class="time-desc">
-              Earned the <strong>highest annual performance rating in 2026</strong> on <strong>Team Cococcia-Fallon</strong> managing H-1B, O-1, L-1, L-Blanket, TN, and I-140 filings—while building zero-dependency single-file HTML/CSS/JS drafting hubs and real-time split-pane H-1B letter automation tools for locked-down corporate laptops.
+              Earned the <strong>highest annual performance rating in 2026</strong> on <strong>Team Cococcia-Fallon</strong> managing <strong>IV and NIV cases</strong>—while building zero-dependency single-file HTML/CSS/JS drafting hubs and real-time split-pane drafting automation tools for locked-down corporate laptops.
             </p>
           </div>
 
@@ -508,6 +575,7 @@
       <span class="footer-hint">TIP: PRESS <kbd>⌘K</kbd> / <kbd>CTRL+K</kbd> FOR AGENT PALETTE · HOLD TOP-RIGHT CLOCK FOR SECRET</span>
     </div>
   </footer>
+  </div><!-- /#portfolio-shell -->
 
   <!-- PROJECT SCHEMATIC MODAL -->
   <div id="project-modal" class="modal-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -554,7 +622,7 @@
     <div class="sig-sub font-mono">Minimalist precision meets autonomous imagination.</div>
   </div>
 
-  <script src="scramble.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="scramble.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

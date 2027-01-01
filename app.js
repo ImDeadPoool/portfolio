@@ -132,7 +132,7 @@
       highlights: [
         'Engineered to run 100% offline inside restricted enterprise browser environments with zero external packages',
         'Drafting Data Copy-Paste Hub: streamlines structured extraction and transfer of filing data',
-        'Real-Time Split-Pane H-1B Support Letter Drafter: live preview and accelerated drafting workflow (conceptual architecture; zero confidential client data exposed)',
+        'Real-Time Split-Pane Support Letter Drafter: live preview and accelerated drafting workflow for IV & NIV cases (conceptual architecture; zero confidential client data exposed)',
       ],
       stack: ['Single-File HTML/CSS/JS', 'Zero-Dependency', 'Offline Architecture', 'Immigration Ops'],
       links: [],
@@ -209,14 +209,27 @@
 
     function render() {
       ctx.clearRect(0, 0, width, height);
+      const speedMul = window.__neuralWarpBoost ? 6.5 : 1;
 
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         if (!prefersReduced) {
-          a.x += a.vx;
-          a.y += a.vy;
+          if (window.__neuralWarpBoost) {
+            const cx = width * 0.5;
+            const cy = height * 0.5;
+            const angle = Math.atan2(a.y - cy, a.x - cx);
+            a.x += Math.cos(angle) * 5.2;
+            a.y += Math.sin(angle) * 5.2;
+          } else {
+            a.x += a.vx * speedMul;
+            a.y += a.vy * speedMul;
+          }
           if (a.x < 0 || a.x > width) a.vx *= -1;
           if (a.y < 0 || a.y > height) a.vy *= -1;
+          if (a.x < -20 || a.x > width + 20 || a.y < -20 || a.y > height + 20) {
+            a.x = width * 0.5 + (Math.random() - 0.5) * 120;
+            a.y = height * 0.5 + (Math.random() - 0.5) * 120;
+          }
         }
 
         // Draw node
@@ -414,7 +427,7 @@
     'dual-track': {
       thought: 'Cross-referencing corporate performance records with independent build repositories...',
       answer:
-        'Bepin operates on a dual-core model: (1) At Fragomen (Team Cococcia-Fallon), he earned the highest annual performance rating in 2026 handling H-1B, O-1, L-1, L-Blanket, TN & I-140 filings. (2) Independently, he builds Flutter/Kotlin apps, Unity/Canvas games, and zero-dependency offline automation tools.',
+        'Bepin operates on a dual-core model: (1) At Fragomen (Team Cococcia-Fallon), he earned the highest annual performance rating in 2026 handling IV and NIV cases. (2) Independently, he builds Flutter/Kotlin apps, Unity/Canvas games, and zero-dependency offline automation tools.',
     },
     sidekick: {
       thought: 'Loading architecture spec for sidekick_v2 [Flutter + Firebase]...',
@@ -429,7 +442,7 @@
     automation: {
       thought: 'Sanitizing enterprise automation specs to preserve client confidentiality...',
       answer:
-        'Built zero-dependency, single-file HTML/CSS/JS productivity tools tailored for locked-down corporate laptops at Fragomen—including a drafting data copy-paste hub and a real-time split-pane H-1B support letter drafter (zero external libraries, 100% offline).',
+        'Built zero-dependency, single-file HTML/CSS/JS productivity tools tailored for locked-down corporate laptops at Fragomen—including a drafting data copy-paste hub and a real-time split-pane support letter drafter for IV & NIV workflows (zero external libraries, 100% offline).',
     },
     games: {
       thought: 'Retrieving mobile APK & Unity/Canvas game prototypes...',
@@ -456,7 +469,7 @@
     if (q.includes('247') || q.includes('midnight') || q.includes('2027') || q.includes('esports') || q.includes('vercel') || q.includes('audio') || q.includes('reflex') || q.includes('hack')) {
       return AGENT_RESPONSES.esports;
     }
-    if (q.includes('fragomen') || q.includes('h-1b') || q.includes('h1b') || q.includes('automation') || q.includes('offline') || q.includes('immigration') || q.includes('visa')) {
+    if (q.includes('fragomen') || q.includes('niv') || q.includes('iv') || q.includes('automation') || q.includes('offline') || q.includes('immigration')) {
       return AGENT_RESPONSES.automation;
     }
     if (q.includes('game') || q.includes('unity') || q.includes('blocky') || q.includes('racer') || q.includes('dlauncher') || q.includes('kotlin') || q.includes('apk')) {
@@ -694,6 +707,7 @@
     }
 
     document.addEventListener('keydown', (e) => {
+      if (document.body.classList.contains('gate-locked')) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (modal.hidden) openCmd();
@@ -812,7 +826,7 @@
       copyBtn.addEventListener('click', async () => {
         const dossier = [
           'BEPIN E K — Kerala, India',
-          'Business Immigration Analyst @ Fragomen (Team Cococcia-Fallon) | Highest Annual Performance Rating 2026 (H-1B, O-1, L-1, L-Blanket, TN, I-140)',
+          'Business Immigration Analyst @ Fragomen (Team Cococcia-Fallon) | Highest Annual Performance Rating 2026 (IV and NIV cases)',
           'Builder: Sidekick 2.0 (Flutter/Firebase), 247 Esports (247esports.in), MIDNIGHT 2027 (2027.247esports.in), DLauncher (Kotlin APK), Indie Games (Blocky, Retro Racer, 3D Motorcycle Prototype), Perfume Kompany & Nandhu Story, Offline Zero-Dependency Fragomen Automation Tools.',
         ].join('\n');
 
@@ -831,11 +845,199 @@
   }
 
   /* ------------------------------------------------------------------------
+     10. INTERACTIVE 3D LAUNCH PORTAL & WARP TRANSITION
+     ------------------------------------------------------------------------ */
+  function initLaunchGate() {
+    const gate = document.getElementById('launch-gate');
+    const stage = document.getElementById('gate-stage');
+    const shell = document.getElementById('portfolio-shell');
+    const coreBtn = document.getElementById('reactor-core');
+    const chargeArc = document.getElementById('charge-arc');
+    const pctEl = document.getElementById('gate-pct');
+    const ctaEl = document.getElementById('gate-cta');
+    const traceEl = document.getElementById('gate-trace');
+    const lockBadge = document.getElementById('gate-lock-badge');
+    const nodeBtns = Array.from(document.querySelectorAll('.gate-node-btn'));
+
+    if (!gate || !shell || !coreBtn) return;
+
+    const CIRCUMFERENCE = 2 * Math.PI * 78; // ~490.09
+    let syncedNodes = [false, false, false];
+    let chargePct = 0;
+    let holding = false;
+    let launched = false;
+    let holdStartTime = 0;
+    let holdRaf = null;
+    let downAt = 0;
+    let lastTouchTime = 0;
+
+    function updateVisuals(pct) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      const offset = CIRCUMFERENCE * (1 - clamped / 100);
+      if (chargeArc) chargeArc.style.strokeDashoffset = offset.toFixed(2);
+      if (pctEl) pctEl.textContent = `${Math.round(clamped)}%`;
+
+      const lockedCount = syncedNodes.filter(Boolean).length;
+      if (clamped >= 100 && !launched) {
+        launchPortfolio();
+      } else if (lockedCount === 1 && traceEl) {
+        traceEl.textContent = '> NODE_01 SYNCED // 2 REMAINING OR HOLD CORE';
+      } else if (lockedCount === 2 && traceEl) {
+        traceEl.textContent = '> NODE_02 SYNCED // 1 FINAL NODE TO BREACH PORTAL';
+      }
+    }
+
+    function syncNode(idx) {
+      if (launched || syncedNodes[idx]) return;
+      syncedNodes[idx] = true;
+      const btn = nodeBtns[idx];
+      if (btn) {
+        btn.classList.add('synced');
+        btn.setAttribute('aria-pressed', 'true');
+        const stateEl = btn.querySelector('.node-state');
+        if (stateEl) {
+          if (window.ScrambleEngine) {
+            window.ScrambleEngine.decode(stateEl, 'SYNCED ✓', { speed: 18, plainText: true });
+          } else {
+            stateEl.textContent = 'SYNCED ✓';
+          }
+        }
+      }
+      AudioFX.blip(640 + idx * 140, 0.05);
+      const count = syncedNodes.filter(Boolean).length;
+      const targetPct = count === 3 ? 100 : Math.round((count / 3) * 100);
+      if (chargePct < targetPct) chargePct = targetPct;
+      updateVisuals(chargePct);
+    }
+
+    function launchPortfolio() {
+      if (launched) return;
+      launched = true;
+      holding = false;
+      cancelAnimationFrame(holdRaf);
+      coreBtn.classList.remove('charging');
+
+      if (lockBadge) {
+        lockBadge.textContent = 'UNLOCKED // ENTERING';
+        lockBadge.classList.add('unlocked');
+      }
+      if (ctaEl) ctaEl.textContent = 'WARP_ACTIVE';
+      if (traceEl) {
+        if (window.ScrambleEngine) {
+          window.ScrambleEngine.decode(traceEl, '> NEURAL_LINK_ESTABLISHED // LAUNCHING BEPIN.OS...', { speed: 14, plainText: true });
+        } else {
+          traceEl.textContent = '> NEURAL_LINK_ESTABLISHED // LAUNCHING BEPIN.OS...';
+        }
+      }
+
+      AudioFX.blip(980, 0.09, 'triangle', 0.035);
+      window.__neuralWarpBoost = true;
+      gate.classList.add('launching');
+      shell.setAttribute('aria-hidden', 'false');
+      shell.classList.remove('portal-standby');
+      shell.classList.add('portal-entering');
+
+      setTimeout(() => {
+        window.__neuralWarpBoost = false;
+        gate.hidden = true;
+        document.body.classList.remove('gate-locked');
+        shell.classList.remove('portal-entering');
+        shell.classList.add('portal-entered');
+        window.scrollTo(0, 0);
+
+        if (window.ScrambleEngine) {
+          window.ScrambleEngine.redecodeVisible();
+        }
+      }, 940);
+    }
+
+    // Node button taps/clicks
+    nodeBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        syncNode(idx);
+      });
+    });
+
+    // Core press-and-hold OR quick-tap fallback
+    function holdLoop(now) {
+      if (!holding || launched) return;
+      const dt = (now - holdStartTime) / 1000;
+      holdStartTime = now;
+      chargePct = Math.min(100, chargePct + dt * 92);
+
+      if (chargePct >= 33 && !syncedNodes[0]) syncNode(0);
+      if (chargePct >= 66 && !syncedNodes[1]) syncNode(1);
+      if (chargePct >= 99) {
+        chargePct = 100;
+        syncNode(2);
+      }
+
+      updateVisuals(chargePct);
+      if (!launched) holdRaf = requestAnimationFrame(holdLoop);
+    }
+
+    function beginHold(e) {
+      if (launched) return;
+      if (e.type === 'touchstart') {
+        lastTouchTime = performance.now();
+      } else if (e.type === 'mousedown') {
+        if (e.button !== 0 || performance.now() - lastTouchTime < 700) return;
+      }
+      downAt = performance.now();
+      holding = true;
+      holdStartTime = downAt;
+      coreBtn.classList.add('charging');
+      if (ctaEl) ctaEl.textContent = 'CHARGING...';
+      holdRaf = requestAnimationFrame(holdLoop);
+    }
+
+    function endHold() {
+      if (!holding || launched) return;
+      holding = false;
+      cancelAnimationFrame(holdRaf);
+      coreBtn.classList.remove('charging');
+      const heldMs = performance.now() - downAt;
+
+      // Quick tap (< 220ms) locks the next orbital node automatically
+      if (heldMs < 220) {
+        const nextIdx = syncedNodes.findIndex((s) => !s);
+        if (nextIdx !== -1) syncNode(nextIdx);
+      }
+      if (!launched && ctaEl) ctaEl.textContent = 'HOLD / TAP CORE';
+    }
+
+    coreBtn.addEventListener('mousedown', beginHold);
+    coreBtn.addEventListener('touchstart', beginHold, { passive: true });
+    window.addEventListener('mouseup', endHold);
+    window.addEventListener('touchend', endHold);
+    window.addEventListener('touchcancel', endHold);
+
+    coreBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const nextIdx = syncedNodes.findIndex((s) => !s);
+        if (nextIdx !== -1) syncNode(nextIdx);
+      }
+    });
+
+    // Subtle 3D tilt on desktop pointer move
+    if (stage && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      gate.addEventListener('mousemove', (e) => {
+        if (launched) return;
+        const rx = ((e.clientY / window.innerHeight) - 0.5) * -8;
+        const ry = ((e.clientX / window.innerWidth) - 0.5) * 10;
+        stage.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      BOOT SEQUENCE
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.remove('booting');
     initNeuralCanvas();
+    initLaunchGate();
     renderProjects('all');
     initHeroDynamicText();
     initAgentConsole();
