@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEPIN E K // Agentic Builder &amp; Systems Portfolio</title>
+  <meta name="description" content="Portfolio of Bepin E K — Business Immigration Analyst (Fragomen), Mobile &amp; Game Developer, Esports Web Architect, and Zero-Dependency Automation Builder based in Kerala, India." />
+  <meta name="theme-color" content="#03050a" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="booting">
+  <!-- Ambient Neural Canvas & Cyber Grid Layers -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="cyber-grid-overlay" aria-hidden="true"></div>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Top Scroll Telemetry Progress Bar -->
+  <div class="scroll-telemetry" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-telemetry-fill"></div>
+  </div>
+
+  <!-- Top Agentic HUD Navigation -->
+  <header class="hud-header" id="top-hud">
+    <div class="hud-container">
+      <a href="#hero" class="brand-node" aria-label="Bepin E K Home">
+        <span class="brand-pulse"></span>
+        <span class="brand-code font-mono" data-scramble data-scramble-hover>BEPIN.OS</span>
+        <span class="brand-ver font-mono">v2.7</span>
+      </a>
+
+      <nav class="hud-nav" aria-label="Primary Navigation">
+        <a href="#identity" class="nav-link font-mono" data-scramble-hover>01 // CORE</a>
+        <a href="#deployments" class="nav-link font-mono" data-scramble-hover>02 // DEPLOYMENTS</a>
+        <a href="#capabilities" class="nav-link font-mono" data-scramble-hover>03 // MATRIX</a>
+        <a href="#trajectory" class="nav-link font-mono" data-scramble-hover>04 // TIMELINE</a>
+        <a href="#uplink" class="nav-link font-mono" data-scramble-hover>05 // UPLINK</a>
+      </nav>
+
+      <div class="hud-controls">
+        <!-- DLauncher-inspired hidden long-press clock signature -->
+        <button
+          type="button"
+          id="hud-clock"
+          class="hud-clock font-mono"
+          title="Long-press for hidden signature (DLauncher homage)"
+          aria-label="System Clock — hold for developer signature"
+        >
+          <span class="clock-dot"></span>
+          <span id="clock-readout">00:00:00 IST</span>
+        </button>
+
+        <button
+          type="button"
+          id="audio-toggle"
+          class="hud-btn font-mono"
+          aria-pressed="false"
+          title="Toggle Subtle Neural UI Audio"
+        >
+          <span class="btn-indicator"></span>
+          <span id="audio-label">SFX: OFF</span>
+        </button>
+
+        <button
+          type="button"
+          id="redecode-btn"
+          class="hud-btn hud-btn-cyan font-mono"
+          title="Re-run Scramble Decode across visible nodes"
+        >
+          <span class="glyph-spin">◈</span> DECODE
+        </button>
+
+        <button
+          type="button"
+          id="cmd-open-btn"
+          class="hud-btn hud-btn-violet font-mono"
+          title="Open Agent Command Palette (Ctrl + K)"
+        >
+          <span>⌘K</span> AGENT
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="mobile-menu-btn font-mono"
+          aria-expanded="false"
+          aria-label="Toggle Navigation"
+        >
+          <span>≡</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <a href="#identity" class="mobile-nav-link font-mono">01 // DUAL-CORE IDENTITY</a>
+      <a href="#deployments" class="mobile-nav-link font-mono">02 // SHIPPED &amp; ACTIVE DEPLOYMENTS</a>
+      <a href="#capabilities" class="mobile-nav-link font-mono">03 // NEURAL CAPABILITY MATRIX</a>
+      <a href="#trajectory" class="mobile-nav-link font-mono">04 // OPERATIONAL TRAJECTORY</a>
+      <a href="#uplink" class="mobile-nav-link font-mono">05 // SIGNAL UPLINK</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 00: HERO / AGENTIC COMMAND CORE -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <!-- Left Identity & Narrative Column -->
+        <div class="hero-left">
+          <div class="agent-thought-pill font-mono">
+            <span class="status-led"></span>
+            <span class="thought-prefix">AGENT_TRACE:</span>
+            <span id="live-trace-text" data-scramble data-scramble-speed="22">INITIALIZING_PROFILE_SYNTHESIS // KERALA_IN</span>
+          </div>
+
+          <div class="hero-eyebrow font-mono" data-scramble data-scramble-delay="120">
+            [SYS.NODE_01] // AUTONOMOUS BUILDER &amp; CORPORATE IMMIGRATION SPECIALIST
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-name font-display" data-scramble data-scramble-delay="220" data-scramble-speed="30">BEPIN E K</span>
+            <span class="hero-subtitle-wrap">
+              <span class="prompt-caret font-mono">&gt;_</span>
+              <span id="role-rotator" class="hero-role font-mono">Business Immigration Analyst @ Fragomen</span>
+            </span>
+          </h1>
+
+          <p class="hero-summary">
+            Based in <strong>Kerala, India</strong>. By day, I execute high-precision U.S. corporate immigration filings
+            (<span class="mono-inline">H-1B</span>, <span class="mono-inline">O-1</span>, <span class="mono-inline">L-1</span>, <span class="mono-inline">L-Blanket</span>, <span class="mono-inline">TN</span>, <span class="mono-inline">I-140</span>)
+            for enterprise clients at <strong>Fragomen (Team Cococcia-Fallon)</strong> — earning the <strong>highest annual performance rating in 2026</strong>.
+            Outside work, and often to automate it, I engineer <strong>mobile apps</strong>, <strong>indie 2D/3D games</strong>,
+            <strong>zero-dependency offline web tools</strong>, and <strong>esports ecosystems</strong>.
+          </p>
+
+          <!-- Telemetry Metric Strip -->
+          <div class="hero-metrics">
+            <div class="metric-cell hud-corners">
+              <div class="metric-val font-display" data-scramble data-scramble-delay="380">2026 #1</div>
+              <div class="metric-lbl font-mono">TOP ANNUAL RATING // FRAGOMEN</div>
+            </div>
+            <div class="metric-cell hud-corners">
+              <div class="metric-val font-display" data-scramble data-scramble-delay="480">7+ CORES</div>
+              <div class="metric-lbl font-mono">APPS · GAMES · WEB · AUTOMATION</div>
+            </div>
+            <div class="metric-cell hud-corners">
+              <div class="metric-val font-display" data-scramble data-scramble-delay="580">0 DEPS</div>
+              <div class="metric-lbl font-mono">OFFLINE WORKFLOW SUITE</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#deployments" class="cyber-btn cyber-btn-primary font-mono" data-scramble-hover>
+              <span>[ INSPECT_DEPLOYMENTS ]</span>
+              <span class="btn-arrow">→</span>
+            </a>
+            <button type="button" id="focus-console-btn" class="cyber-btn cyber-btn-ghost font-mono" data-scramble-hover>
+              <span>[ QUERY_AGENT_CORE ]</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Interactive Agentic AI Console -->
+        <div class="hero-right">
+          <div class="agent-console hud-corners" role="region" aria-label="Interactive Agentic AI Profile Console">
+            <div class="console-header">
+              <div class="console-dots">
+                <span class="dot dot-cyan"></span>
+                <span class="dot dot-violet"></span>
+                <span class="dot dot-emerald"></span>
+              </div>
+              <div class="console-title font-mono" data-scramble data-scramble-delay="280">
+                BEPIN.AGENT // NEURAL_QUERY_TERMINAL
+              </div>
+              <div class="console-badge font-mono">LIVE_INTERACTIVE</div>
+            </div>
+
+            <!-- Agent Reasoning Pipeline Visualizer -->
+            <div class="pipeline-strip font-mono">
+              <span class="pipe-node active" data-step="parse">01.INTENT</span>
+              <span class="pipe-arrow">──▶</span>
+              <span class="pipe-node active" data-step="retrieve">02.MEMORY</span>
+              <span class="pipe-arrow">──▶</span>
+              <span class="pipe-node active" data-step="decode">03.DECODE</span>
+            </div>
+
+            <!-- Console Output Stream -->
+            <div id="console-output" class="console-output font-mono" aria-live="polite">
+              <div class="log-entry log-system">
+                <span class="log-tag">[BOOT]</span> Neural dossier mounted. All 7 project nodes &amp; 2026 operational telemetry verified.
+              </div>
+              <div class="log-entry log-thought">
+                <span class="log-tag">[THOUGHT]</span> User connected from external session. Ready to decode Fragomen workflows, Sidekick 2.0, 247 Esports, MIDNIGHT 2027, DLauncher, Indie Games, or Brand Sites.
+              </div>
+              <div class="log-entry log-response">
+                <span class="log-tag">[AGENT]</span> Select an execution prompt below or enter any keyword (<span class="hl-cyan">sidekick</span>, <span class="hl-cyan">fragomen</span>, <span class="hl-cyan">247</span>, <span class="hl-cyan">kotlin</span>, <span class="hl-cyan">games</span>, <span class="hl-cyan">automation</span>) to query my capabilities.
+              </div>
+            </div>
+
+            <!-- Quick Agent Prompts -->
+            <div class="quick-prompts">
+              <button type="button" class="prompt-chip font-mono" data-query="dual-track">&gt; analyze_dual_track</button>
+              <button type="button" class="prompt-chip font-mono" data-query="sidekick">&gt; inspect_sidekick_v2</button>
+              <button type="button" class="prompt-chip font-mono" data-query="esports">&gt; 247_esports_&_2027</button>
+              <button type="button" class="prompt-chip font-mono" data-query="automation">&gt; offline_automation</button>
+              <button type="button" class="prompt-chip font-mono" data-query="games">&gt; indie_games_&_apk</button>
+            </div>
+
+            <!-- Terminal Input -->
+            <form id="console-form" class="console-input-row">
+              <label for="console-input" class="sr-only">Ask Bepin's Agentic Terminal</label>
+              <span class="input-caret font-mono">&gt;</span>
+              <input
+                type="text"
+                id="console-input"
+                class="console-input font-mono"
+                placeholder="Query agent: 'Fragomen', 'DLauncher', 'Flutter', 'PK'..."
+                autocomplete="off"
+              />
+              <button type="submit" class="console-send font-mono">RUN</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: DUAL-CORE ARCHITECTURE (ABOUT ME) -->
+    <section id="identity" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker font-mono" data-scramble>[01 // COGNITIVE_ARCHITECTURE]</div>
+          <h2 class="section-title font-display" data-scramble>TWO ENGINES. ONE OPERATING SYSTEM.</h2>
+          <p class="section-desc">
+            Most builders live in one lane. My edge comes from pairing high-stakes U.S. corporate immigration execution with full-stack mobile, game, and zero-dependency automation engineering.
+          </p>
+        </div>
+
+        <div class="dual-grid">
+          <!-- Track 1: Corporate Precision & Automation -->
+          <article class="core-card hud-corners reveal-up">
+            <div class="core-card-top">
+              <span class="core-badge badge-emerald font-mono">CORE_01 // ENTERPRISE_OPS</span>
+              <span class="core-location font-mono">FRAGOMEN · TEAM COCOCCIA-FALLON</span>
+            </div>
+            <h3 class="core-heading font-display" data-scramble>U.S. Corporate Immigration &amp; Workflow Automation</h3>
+            <p class="core-text">
+              As a <strong>Business Immigration Analyst</strong> at Fragomen, I manage complex enterprise U.S. corporate immigration filings with extreme accuracy and turnaround velocity—achieving the <strong>highest annual performance rating in 2026</strong>.
+            </p>
+            <div class="visa-matrix">
+              <span class="visa-chip font-mono">H-1B</span>
+              <span class="visa-chip font-mono">O-1</span>
+              <span class="visa-chip font-mono">L-1</span>
+              <span class="visa-chip font-mono">L-BLANKET</span>
+              <span class="visa-chip font-mono">TN</span>
+              <span class="visa-chip font-mono">I-140</span>
+            </div>
+            <div class="core-divider"></div>
+            <div class="core-subblock">
+              <div class="subblock-title font-mono">&gt; LOCKED-DOWN ENVIRONMENT AUTOMATION</div>
+              <p class="core-text-sm">
+                Built private, zero-dependency single-file HTML/CSS/JS productivity tools designed specifically for restricted corporate workstations—eliminating repetitive copy-paste friction and accelerating petition drafting.
+              </p>
+            </div>
+          </article>
+
+          <!-- Track 2: Autonomous Builder, Mobile, Games & Esports -->
+          <article class="core-card hud-corners reveal-up">
+            <div class="core-card-top">
+              <span class="core-badge badge-cyan font-mono">CORE_02 // PRODUCT_&_GAME_LAB</span>
+              <span class="core-location font-mono">KERALA, INDIA · INDEPENDENT</span>
+            </div>
+            <h3 class="core-heading font-display" data-scramble>Mobile Apps, Indie Games &amp; Interactive Esports Web</h3>
+            <p class="core-text">
+              Outside corporate hours, I architect real-time gamer platforms, native Android utilities, browser mini-games, indie 2D/3D prototypes, and AI-enhanced brand experiences from concept through deployment.
+            </p>
+            <div class="visa-matrix">
+              <span class="visa-chip chip-violet font-mono">FLUTTER</span>
+              <span class="visa-chip chip-violet font-mono">KOTLIN</span>
+              <span class="visa-chip chip-violet font-mono">UNITY</span>
+              <span class="visa-chip chip-violet font-mono">HTML5 CANVAS</span>
+              <span class="visa-chip chip-violet font-mono">FIREBASE RTDB</span>
+              <span class="visa-chip chip-violet font-mono">VERCEL</span>
+            </div>
+            <div class="core-divider"></div>
+            <div class="core-subblock">
+              <div class="subblock-title font-mono">&gt; AI CREATIVE &amp; MEDIA PIPELINE</div>
+              <p class="core-text-sm">
+                Combining engineering with <strong>Google Flow</strong> and <strong>ElevenLabs</strong> for promo videos, splash animations, voiceovers, ad scripting, and bespoke product label systems.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: DEPLOYMENTS & SYSTEMS (PROJECTS) -->
+    <section id="deployments" class="section">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <div class="section-kicker font-mono" data-scramble>[02 // SYSTEM_DEPLOYMENTS]</div>
+            <h2 class="section-title font-display" data-scramble>SHIPPED &amp; ACTIVE ARCHITECTURE</h2>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+            <button type="button" class="filter-btn active font-mono" data-filter="all">ALL [07]</button>
+            <button type="button" class="filter-btn font-mono" data-filter="mobile">MOBILE &amp; APPS</button>
+            <button type="button" class="filter-btn font-mono" data-filter="esports">ESPORTS &amp; WEB</button>
+            <button type="button" class="filter-btn font-mono" data-filter="games">INDIE GAMES</button>
+            <button type="button" class="filter-btn font-mono" data-filter="automation">AUTOMATION &amp; BRAND</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid">
+          <!-- Rendered dynamically from structured data in app.js with scramble hooks -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: NEURAL CAPABILITY MATRIX (SKILLS) -->
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker font-mono" data-scramble>[03 // CAPABILITY_MATRIX]</div>
+          <h2 class="section-title font-display" data-scramble>TECHNICAL STACK &amp; DOMAIN TELEMETRY</h2>
+          <p class="section-desc">
+            Every tool in this matrix is battle-tested in production—from native Android launchers and real-time Firebase leaderboards to single-file offline utilities and AI media workflows.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-cluster hud-corners reveal-up">
+            <div class="cluster-head">
+              <span class="cluster-id font-mono">NODE_01</span>
+              <span class="cluster-tag font-mono">MOBILE</span>
+            </div>
+            <h3 class="cluster-title font-display" data-scramble>Mobile Engineering</h3>
+            <ul class="skill-list font-mono">
+              <li><span>Flutter</span><span class="lvl">CROSS-PLATFORM</span></li>
+              <li><span>Native Android (Kotlin)</span><span class="lvl">APK / LAUNCHER</span></li>
+              <li><span>Android Studio</span><span class="lvl">BUILD &amp; DEBUG</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-cluster hud-corners reveal-up">
+            <div class="cluster-head">
+              <span class="cluster-id font-mono">NODE_02</span>
+              <span class="cluster-tag font-mono">WEB_CORE</span>
+            </div>
+            <h3 class="cluster-title font-display" data-scramble>Web &amp; Zero-Dep Systems</h3>
+            <ul class="skill-list font-mono">
+              <li><span>HTML5 / CSS3 / JavaScript</span><span class="lvl">CORE_STACK</span></li>
+              <li><span>Zero-Dependency Single-File Apps</span><span class="lvl">OFFLINE_READY</span></li>
+              <li><span>Interactive Showcase UI</span><span class="lvl">DRAG &amp; DROP</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-cluster hud-corners reveal-up">
+            <div class="cluster-head">
+              <span class="cluster-id font-mono">NODE_03</span>
+              <span class="cluster-tag font-mono">GAME_DEV</span>
+            </div>
+            <h3 class="cluster-title font-display" data-scramble>Game Prototyping &amp; Canvas</h3>
+            <ul class="skill-list font-mono">
+              <li><span>Unity</span><span class="lvl">2D / 3D PROTOTYPES</span></li>
+              <li><span>HTML5 Canvas</span><span class="lvl">BROWSER_GAMES</span></li>
+              <li><span>2D/3D Mobile Mechanics</span><span class="lvl">KICK / CHAIN / GRID</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-cluster hud-corners reveal-up">
+            <div class="cluster-head">
+              <span class="cluster-id font-mono">NODE_04</span>
+              <span class="cluster-tag font-mono">INFRA</span>
+            </div>
+            <h3 class="cluster-title font-display" data-scramble>Backend &amp; Cloud Hosting</h3>
+            <ul class="skill-list font-mono">
+              <li><span>Firebase Realtime Database</span><span class="lvl">LIVE_SCORES</span></li>
+              <li><span>Vercel &amp; GitHub</span><span class="lvl">CI / EDGE_HOST</span></li>
+              <li><span>GoDaddy DNS &amp; Subdomains</span><span class="lvl">247ESPORTS.IN</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-cluster hud-corners reveal-up">
+            <div class="cluster-head">
+              <span class="cluster-id font-mono">NODE_05</span>
+              <span class="cluster-tag font-mono">AI_MEDIA</span>
+            </div>
+            <h3 class="cluster-title font-display" data-scramble>Creative &amp; AI Production</h3>
+            <ul class="skill-list font-mono">
+              <li><span>Google Flow</span><span class="lvl">PROMO / SPLASH</span></li>
+              <li><span>ElevenLabs</span><span class="lvl">VOICEOVERS</span></li>
+              <li><span>Ad Scripting &amp; Label Design</span><span class="lvl">30/50/100ML PK</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-cluster hud-corners reveal-up">
+            <div class="cluster-head">
+              <span class="cluster-id font-mono">NODE_06</span>
+              <span class="cluster-tag font-mono">DOMAINS</span>
+            </div>
+            <h3 class="cluster-title font-display" data-scramble>Operational &amp; UX Domains</h3>
+            <ul class="skill-list font-mono">
+              <li><span>U.S. Corporate Immigration Ops</span><span class="lvl">FRAGOMEN 2026 #1</span></li>
+              <li><span>Workflow Automation</span><span class="lvl">DRAFTING_HUB</span></li>
+              <li><span>Minimalist UI &amp; Esports UX</span><span class="lvl">HIGH_SIGNAL</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: OPERATIONAL TRAJECTORY & 2027 ROADMAP -->
+    <section id="trajectory" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker font-mono" data-scramble>[04 // TEMPORAL_LOG]</div>
+          <h2 class="section-title font-display" data-scramble>EXECUTION LOG &amp; 2027 HORIZON</h2>
+        </div>
+
+        <div class="timeline-track">
+          <div class="timeline-item hud-corners reveal-up">
+            <div class="time-tag font-mono">FOUNDATION // MOBILE, GAMES &amp; BRAND WEB</div>
+            <h3 class="time-title font-display" data-scramble>DLauncher, Indie Prototypes &amp; Client Studios</h3>
+            <p class="time-desc">
+              Shipped <strong>DLauncher</strong> (minimalist text-only Kotlin Android launcher with hidden clock long-press signature), prototyped 2D/3D mobile games (<strong>Blocky</strong>, <strong>Retro Racer</strong>, <strong>3D Motorcycle Racer</strong>), and delivered bespoke web &amp; print brand experiences for <strong>Perfume Kompany (PK)</strong> and <strong>Nandhu Story</strong>.
+            </p>
+          </div>
+
+          <div class="timeline-item hud-corners reveal-up">
+            <div class="time-tag font-mono">2026 MILESTONE // FRAGOMEN EXCELLENCE</div>
+            <h3 class="time-title font-display" data-scramble>Highest Annual Performance Rating &amp; Offline Suite</h3>
+            <p class="time-desc">
+              Earned the <strong>highest annual performance rating in 2026</strong> on <strong>Team Cococcia-Fallon</strong> managing H-1B, O-1, L-1, L-Blanket, TN, and I-140 filings—while building zero-dependency single-file HTML/CSS/JS drafting hubs and real-time split-pane H-1B letter automation tools for locked-down corporate laptops.
+            </p>
+          </div>
+
+          <div class="timeline-item hud-corners reveal-up">
+            <div class="time-tag font-mono">DEC 2026 // ESPORTS &amp; LIVE MINI-GAME LAUNCH</div>
+            <h3 class="time-title font-display" data-scramble>247 Esports Hub &amp; MIDNIGHT 2027</h3>
+            <p class="time-desc">
+              Launched <a href="https://247esports.in" target="_blank" rel="noopener noreferrer" class="inline-link">247esports.in</a> for BGMI, COD Mobile, FC Mobile / FC 26, and GTA 5 communities, followed in December 2026 by <a href="https://2027.247esports.in" target="_blank" rel="noopener noreferrer" class="inline-link">MIDNIGHT 2027</a> on Vercel with Firebase Realtime Database leaderboards and Adsterra monetization.
+            </p>
+          </div>
+
+          <div class="timeline-item timeline-item-active hud-corners reveal-up">
+            <div class="time-tag font-mono">2027 ACTIVE // NEXT-GEN ECOSYSTEM</div>
+            <h3 class="time-title font-display" data-scramble>Sidekick 2.0 &amp; 247 Skill Lab Subdomains</h3>
+            <p class="time-desc">
+              Actively developing <strong>Sidekick 2.0 (sidekick_v2)</strong> in Flutter &amp; Firebase (live geo-radar, 1v1–5v5 matchmaking, 2.5D mythic avatars, Karma &amp; Sidecoin) alongside planned browser skill-lab nodes: <span class="mono-inline">audio.247esports.in</span>, <span class="mono-inline">reflex.247esports.in</span>, and <span class="mono-inline">hack.247esports.in</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: SIGNAL UPLINK / FOOTER -->
+    <section id="uplink" class="section uplink-section">
+      <div class="container">
+        <div class="uplink-panel hud-corners">
+          <div class="uplink-left">
+            <div class="section-kicker font-mono" data-scramble>[05 // SIGNAL_UPLINK]</div>
+            <h2 class="uplink-title font-display" data-scramble>CONNECT WITH THE ARCHITECT</h2>
+            <p class="uplink-desc">
+              Explore live deployments across the 247 Esports network or inspect the compiled neural dossier. Built with zero external frameworks—pure HTML5, CSS3, and ES6 JavaScript.
+            </p>
+            <div class="uplink-meta font-mono">
+              <span>BASE: KERALA, INDIA</span>
+              <span>•</span>
+              <span>ROLE: BUSINESS IMMIGRATION ANALYST @ FRAGOMEN</span>
+              <span>•</span>
+              <span>STATUS: BUILDING SIDEKICK 2.0</span>
+            </div>
+          </div>
+
+          <div class="uplink-right">
+            <a href="https://247esports.in" target="_blank" rel="noopener noreferrer" class="uplink-card">
+              <span class="uplink-tag font-mono">LIVE_HUB</span>
+              <span class="uplink-name font-display" data-scramble-hover>247esports.in</span>
+              <span class="uplink-sub font-mono">BGMI · CODM · FC 26 · GTA 5 ↗</span>
+            </a>
+
+            <a href="https://2027.247esports.in" target="_blank" rel="noopener noreferrer" class="uplink-card">
+              <span class="uplink-tag font-mono">DEC_2026_GAME</span>
+              <span class="uplink-name font-display" data-scramble-hover>2027.247esports.in</span>
+              <span class="uplink-sub font-mono">MIDNIGHT 2027 // VERCEL + FIREBASE ↗</span>
+            </a>
+
+            <button type="button" id="copy-dossier-btn" class="uplink-card uplink-btn">
+              <span class="uplink-tag font-mono">EXPORT_TEXT</span>
+              <span class="uplink-name font-display" data-scramble-hover>Copy Neural Dossier</span>
+              <span id="copy-status" class="uplink-sub font-mono">CLICK TO COPY PROFILE SUMMARY</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner font-mono">
+      <span>BEPIN E K // BEPIN.OS v2.7</span>
+      <span class="footer-hint">TIP: PRESS <kbd>⌘K</kbd> / <kbd>CTRL+K</kbd> FOR AGENT PALETTE · HOLD TOP-RIGHT CLOCK FOR SECRET</span>
+    </div>
+  </footer>
+
+  <!-- PROJECT SCHEMATIC MODAL -->
+  <div id="project-modal" class="modal-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel hud-corners">
+      <div class="modal-top">
+        <span id="modal-status" class="modal-status font-mono">STATUS</span>
+        <button type="button" id="modal-close" class="modal-close font-mono" aria-label="Close schematic">[ ESC // CLOSE ]</button>
+      </div>
+      <div id="modal-kicker" class="modal-kicker font-mono">SYSTEM_SCHEMATIC</div>
+      <h3 id="modal-title" class="modal-title font-display">PROJECT</h3>
+      <p id="modal-summary" class="modal-summary"></p>
+
+      <div class="modal-grid">
+        <div class="modal-box">
+          <div class="modal-box-label font-mono">&gt; ARCHITECTURE &amp; FEATURES</div>
+          <ul id="modal-features" class="modal-list"></ul>
+        </div>
+        <div class="modal-box">
+          <div class="modal-box-label font-mono">&gt; STACK &amp; DEPLOYMENT NODES</div>
+          <div id="modal-stack" class="modal-tags"></div>
+          <div id="modal-links" class="modal-links"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL (Ctrl+K) -->
+  <div id="cmd-modal" class="modal-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cmd-label">
+    <div class="cmd-panel hud-corners">
+      <div class="cmd-input-wrap">
+        <span class="cmd-caret font-mono">&gt;_</span>
+        <label id="cmd-label" for="cmd-search" class="sr-only">Command Palette</label>
+        <input id="cmd-search" type="text" class="cmd-search font-mono" placeholder="Jump to section, open project schematic, or trigger scramble..." autocomplete="off" />
+        <button type="button" id="cmd-close" class="modal-close font-mono">ESC</button>
+      </div>
+      <div id="cmd-results" class="cmd-results font-mono"></div>
+    </div>
+  </div>
+
+  <!-- DLauncher Hidden Clock Signature Toast -->
+  <div id="signature-toast" class="signature-toast hud-corners" hidden>
+    <div class="sig-tag font-mono">[DLAUNCHER_EASTER_EGG // UNLOCKED]</div>
+    <div class="sig-main font-display" data-scramble>ARCHITECTED BY BEPIN E K — KERALA, IN</div>
+    <div class="sig-sub font-mono">Minimalist precision meets autonomous imagination.</div>
+  </div>
+
+  <script src="scramble.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
