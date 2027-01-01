@@ -4,7 +4,7 @@
    ========================================================================== */
 
 (function () {
-  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+=-_/<>[]{}~^';
+  const GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/+-_:[]';
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

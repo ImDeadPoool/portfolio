@@ -135,15 +135,21 @@ header,
 footer {
   position: relative;
   z-index: 2;
+  width: 100%;
   max-width: 100%;
+  overflow-x: clip;
 }
 
 section {
   scroll-margin-top: 84px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .container {
   width: min(1220px, calc(100% - 32px));
+  max-width: 100%;
   margin: 0 auto;
 }
 
@@ -1779,19 +1785,39 @@ section {
   .agent-thought-pill {
     display: flex;
     width: 100%;
-    padding: 6px 11px;
-    font-size: 0.67rem;
+    padding: 8px 12px;
+    font-size: 0.68rem;
+    white-space: normal;
+    border-radius: 10px;
+    line-height: 1.4;
+    align-items: flex-start;
+  }
+
+  .agent-thought-pill .status-led {
+    margin-top: 4px;
+  }
+
+  #live-trace-text {
+    overflow: visible;
+    text-overflow: unset;
+    overflow-wrap: anywhere;
   }
 
   .hero-eyebrow {
     font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-name {
+    font-size: clamp(1.85rem, 8.8vw, 2.8rem);
   }
 
   .hero-summary {
     font-size: 0.94rem;
-    line-height: 1.6;
+    line-height: 1.62;
+    overflow-wrap: break-word;
   }
 
   .hero-metrics,
@@ -1805,22 +1831,20 @@ section {
 
   .metric-cell {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px 12px;
-    padding: 11px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 12px 14px;
   }
 
   .metric-val {
-    font-size: 1.02rem;
-    flex-shrink: 0;
+    font-size: 1.08rem;
   }
 
   .metric-lbl {
     margin-top: 0;
-    text-align: right;
-    font-size: 0.64rem;
+    text-align: left;
+    font-size: 0.66rem;
   }
 
   .hero-actions {
@@ -1845,7 +1869,7 @@ section {
   .pipeline-strip {
     gap: 4px;
     padding: 7px 8px;
-    font-size: 0.59rem;
+    font-size: 0.6rem;
     flex-wrap: wrap;
   }
 
@@ -1856,7 +1880,7 @@ section {
   .console-output {
     height: 225px;
     padding: 12px;
-    font-size: 0.73rem;
+    font-size: 0.74rem;
   }
 
   .quick-prompts {
@@ -1864,12 +1888,19 @@ section {
   }
 
   .prompt-chip {
-    font-size: 0.65rem;
-    padding: 5px 8px;
+    font-size: 0.66rem;
+    padding: 6px 8px;
+    max-width: 100%;
+    text-align: left;
   }
 
   .console-input-row {
     padding: 9px 10px;
+  }
+
+  .console-input,
+  .cmd-search {
+    font-size: 16px;
   }
 
   .project-card.featured {
@@ -1877,11 +1908,17 @@ section {
   }
 
   .section {
-    padding: 42px 0;
+    padding: 38px 0;
   }
 
   .section-header {
-    margin-bottom: 24px;
+    margin-bottom: 22px;
+  }
+
+  .section-title {
+    font-size: clamp(1.32rem, 5.6vw, 1.85rem);
+    line-height: 1.24;
+    overflow-wrap: break-word;
   }
 
   .core-card,
@@ -1889,7 +1926,15 @@ section {
   .skill-cluster,
   .timeline-item,
   .modal-panel {
-    padding: 18px 16px;
+    padding: 18px 15px;
+  }
+
+  .project-title,
+  .core-heading,
+  .time-title,
+  .uplink-name,
+  .modal-title {
+    overflow-wrap: anywhere;
   }
 
   .project-top,
@@ -1903,18 +1948,24 @@ section {
 
   .filter-bar {
     width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .filter-btn {
-    flex: 1 1 auto;
     text-align: center;
-    padding: 7px 10px;
-    font-size: 0.68rem;
+    padding: 8px 8px;
+    font-size: 0.67rem;
+  }
+
+  .filter-btn:first-child {
+    grid-column: 1 / -1;
   }
 
   .uplink-panel {
-    padding: 20px 16px;
-    gap: 20px;
+    padding: 20px 15px;
+    gap: 18px;
   }
 
   .uplink-card {
@@ -1937,18 +1988,20 @@ section {
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 420px) {
   .brand-ver {
     display: none;
   }
 
   .hud-btn {
-    padding: 5px 7px;
-    font-size: 0.63rem;
+    padding: 5px 8px;
+    font-size: 0.64rem;
   }
 
-  .hero-name {
-    font-size: 1.9rem;
+  .skill-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 }
 
