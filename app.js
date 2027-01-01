@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BEPIN.OS v2.7 // AGENTIC PORTFOLIO RUNTIME
+   BOS v2.7 // AGENTIC PORTFOLIO RUNTIME
    Neural Mesh Canvas · Project Matrix · Agentic AI Console · Command Palette
    ========================================================================== */
 
@@ -924,9 +924,9 @@
       if (ctaEl) ctaEl.textContent = 'WARP_ACTIVE';
       if (traceEl) {
         if (window.ScrambleEngine) {
-          window.ScrambleEngine.decode(traceEl, '> NEURAL_LINK_ESTABLISHED // LAUNCHING BEPIN.OS...', { speed: 14, plainText: true });
+          window.ScrambleEngine.decode(traceEl, '> NEURAL_LINK_ESTABLISHED // LAUNCHING BOS...', { speed: 14, plainText: true });
         } else {
-          traceEl.textContent = '> NEURAL_LINK_ESTABLISHED // LAUNCHING BEPIN.OS...';
+          traceEl.textContent = '> NEURAL_LINK_ESTABLISHED // LAUNCHING BOS...';
         }
       }
 

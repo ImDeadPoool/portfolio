@@ -1,4 +1,4 @@
-# BEPIN.OS v2.7 — Agentic AI Portfolio
+# BOS v2.7 — Agentic AI Portfolio
 
 Zero-dependency futuristic Agentic AI portfolio website for **Bepin E K**, built with pure HTML5, CSS3, and ES6 JavaScript.
 
